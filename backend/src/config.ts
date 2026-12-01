@@ -33,6 +33,14 @@ export const CONFIG = {
   COUNTDOWN_MS: 3000, // cuenta regresiva antes de empezar cada ronda
   ROUND_END_DELAY_MS: 4000, // pausa mostrando ganador de la ronda
 
+  // Capa de red (WebSocket)
+  NETWORK: {
+    HEARTBEAT_MS: 15_000, // ping cada 15 s; si no responde con pong antes del siguiente ping, se cierra
+    MAX_PAYLOAD_BYTES: 4096, // los mensajes del cliente pesan ~30 bytes; más que esto es anómalo
+    MAX_MSGS_PER_SEC: 120, // límite por conexión (una persona jugando envía unos pocos por segundo)
+    MAX_BUFFERED_BYTES: 64 * 1024, // si un cliente lento acumula más que esto, se omiten game_state (el siguiente lo reemplaza)
+  },
+
   // Límites de configuración de sala
   LIMITS: {
     SHRINK_MINUTES: { min: 1, max: 5 },

@@ -117,7 +117,11 @@ export class Room {
       this.destroy();
       return;
     }
-    if (this.hostId === playerId) this.hostId = nextHost.id;
+    if (this.hostId === playerId) {
+      this.hostId = nextHost.id;
+      // El "Jugar" lo presionó el host anterior: el nuevo host debe decidir cuándo empezar
+      if (this.phase === 'lobby') this.startRequested = false;
+    }
     this.emitRoomState();
   }
 

@@ -5,7 +5,8 @@
   "scripts": {
     "start": "nodemon",
     "build": "tsc",
-    "serve": "node dist/index.js"
+    "serve": "node dist/index.js",
+    "test": "ts-node src/tests/smoke.ts"
   },
   "license": "ISC",
   "dependencies": {
