@@ -1,7 +1,7 @@
 import { PlayerColor } from './types';
 
 export const CONFIG = {
-  PORT: Number(process.env.PORT) || 8080,
+  PORT: Number(process.env.PORT) || 8081,
 
   // Game loop
   TICK_MS: 50, // 20 ticks por segundo
