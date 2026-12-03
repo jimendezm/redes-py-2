@@ -216,3 +216,119 @@ body:has(.intro) { background: #eaeaea; background-image: none; }
 }
 @keyframes intro-pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .intro-prompt { animation: none; } }
+
+/* ---------- Juego ---------- */
+.game-stage {
+  width: min(820px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-hud {
+  width: 100%;
+  background: var(--card);
+  border: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hud-pill {
+  font-family: var(--font);
+  font-size: .82rem;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #fafaf8;
+}
+
+.hud-round { background: var(--yellow); }
+.hud-timer.countdown { background: var(--teal); }
+.hud-timer.danger { background: var(--red); color: #fff; }
+
+.hud-players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fafaf8;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.hud-player.me { background: #fff6cf; }
+.hud-player.dead { opacity: .48; text-decoration: line-through; }
+
+.hud-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  flex: none;
+}
+
+.hud-state { font-size: .72rem; }
+
+.hud-spectator {
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--red);
+  color: #fff;
+}
+
+.game-board {
+  background: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.game-canvas {
+  display: block;
+}
+
+.game-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-hint {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
