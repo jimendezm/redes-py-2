@@ -4,9 +4,13 @@
   "main": "dist/index.js",
   "scripts": {
     "start": "nodemon",
+    "test": "ts-node src/test/smoke.ts",
+    "measure": "ts-node src/measure.ts",
+    "drop": "ts-node src/test/dropTest.ts",
+    "test:measure": "ts-node src/test/measureSmoke.ts",
+
     "build": "tsc",
-    "serve": "node dist/index.js",
-    "test": "ts-node src/tests/smoke.ts"
+    "serve": "node dist/index.js"
   },
   "license": "ISC",
   "dependencies": {
